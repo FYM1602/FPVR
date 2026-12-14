@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use FPVR, please cite our AAAI 2027 paper."
 type: software
 title: "FPVR"
-repository-code: "https://github.com/FYM1602/Future-Past-Visitation-Redundancy-for-Rapid-Coverage-Exploration"
+repository-code: "https://github.com/FYM1602/FPVR"
 authors: &authors
   - {family-names: Fei, given-names: Yiming}
   - {family-names: Qin, given-names: Lang}
