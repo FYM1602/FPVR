@@ -1,0 +1,23 @@
+{
+  "env_size": 20,
+  "env_seed": 555,
+  "steps": 3000,
+  "k_train": 10,
+  "print_interval": 100,
+  "phi_dim": 1024,
+  "psi_dim": null,
+  "lr": 0.001,
+  "beta": 1.0,
+  "sf_gamma": 0.9,
+  "lambda_c": 0.5,
+  "whitening_update_every": 1,
+  "capacity": 5000,
+  "batch_size": 64,
+  "update_after": 1,
+  "update_every": 1,
+  "sf_target": "uniform_policy",
+  "reset_interval": 3000,
+  "visualize": true,
+  "render_delay": 0.01
+}
+

@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+/code/maze_position_controls/maze_position_controls.pdf
+/code/pointmaze_umaze_heatmaps.pdf

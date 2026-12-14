@@ -1,0 +1,5294 @@
+{
+  "task_spec": {
+    "name": "umaze_hidden_periodic_goal_v1",
+    "env_name": "PointMaze_UMaze-v3",
+    "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+    "hidden_goal": true,
+    "fixed_reset_cell": [
+      1,
+      3
+    ],
+    "goal_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "goal_schedule": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "goal_switch_interval_env_steps": 10000,
+    "target_changes_within_episode": true,
+    "sparse_reward": "1 on entering active target; 0 otherwise",
+    "max_episode_steps": 300,
+    "her": false
+  },
+  "args": {
+    "env_name": "Ant-v5",
+    "reward_type": "sparse",
+    "normalize_obs": false,
+    "n_envs": 4,
+    "seed": 0,
+    "total_timesteps": 50000,
+    "buffer_capacity": 1000000,
+    "batch_size": 256,
+    "learning_starts": 1000,
+    "lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "init_alpha": 0.2,
+    "alpha_min": 0.05,
+    "hidden_dim": 256,
+    "utd_ratio": 4,
+    "her_k": 0,
+    "reward_scale": 10,
+    "success_replay_fraction": 0,
+    "exploration_baseline": "none",
+    "intrinsic_beta": 0.1,
+    "intrinsic_dim": 128,
+    "intrinsic_lr": 0.001,
+    "intrinsic_gamma": 0.9,
+    "intrinsic_decay_start": 10000,
+    "intrinsic_decay_end": 30000,
+    "use_fpvr": false,
+    "fpvr_beta": 100,
+    "fpvr_beta_decay_start": -1,
+    "fpvr_beta_decay_end": -1,
+    "fpvr_only": false,
+    "fpvr_dim": 128,
+    "fpvr_lambda_c": 0.95,
+    "fpvr_sf_gamma": 0.9,
+    "fpvr_sr_lr": 0.001,
+    "fpvr_sr_updates": 1,
+    "fpvr_shift_limit": 1,
+    "fpvr_whitening_buffer_capacity": 100000,
+    "xy_only": true,
+    "log_interval": 1000,
+    "save_every": 0,
+    "gif_interval_steps": 0,
+    "gif_length": 500,
+    "gif_fps": 30,
+    "gif_stop_on_done": false,
+    "mujoco_gl": "auto",
+    "methods": [
+      "sac",
+      "fpvr",
+      "sr",
+      "sp",
+      "etd"
+    ],
+    "seeds": [
+      804
+    ],
+    "goal_switch_interval": 10000,
+    "smoke_test": false
+  },
+  "runs": [
+    {
+      "method": "sac",
+      "seed": 804,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 10117,
+            "first_reward_delay": 117,
+            "reward_count": 44
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 30001,
+            "first_reward_delay": 1,
+            "reward_count": 145
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 5029.5,
+        "post_switch_first_reward_delay_std": 4970.669195390094,
+        "post_switch_recovery_rate": 0.5,
+        "online_task_reward_sum": 189,
+        "reward_events": [
+          {
+            "global_step": 10117,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10600,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 11061,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11358,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11423,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 11682,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12068,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 12258,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12271,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 12444,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 12662,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 13325,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 14027,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 15791,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 16966,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17259,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17492,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17712,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18056,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18280,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18423,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18494,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18512,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18603,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18706,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18749,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 18752,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18863,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18942,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18957,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19075,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 19104,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19137,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19283,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 19296,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19401,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19516,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19586,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19597,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19728,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19793,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19818,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19928,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19989,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30001,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30002,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30003,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30032,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30233,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30247,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30300,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30306,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30511,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30585,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30638,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30644,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30767,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30877,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30892,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30970,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30991,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31117,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31283,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31357,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31372,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 31470,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31596,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 31619,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31697,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31718,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31903,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31908,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32041,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32090,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32159,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32288,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32334,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32337,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32547,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32593,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32636,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32678,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32795,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32893,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32950,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32976,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33155,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33213,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33250,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33280,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33415,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33461,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33556,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33686,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33739,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33761,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33832,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33922,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34019,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34117,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34136,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34142,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34311,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34333,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34376,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34410,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34595,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34702,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34765,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34784,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34803,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34954,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34993,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35087,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35092,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35281,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35328,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35334,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35487,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35572,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35573,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35606,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35691,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35826,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35864,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35869,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35947,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36118,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36160,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36217,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36291,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36441,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36442,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36492,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36599,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36693,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36694,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36744,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36867,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36993,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37000,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37030,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37087,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37241,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37266,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37372,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37411,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37454,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37481,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37548,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37653,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37714,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37803,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37920,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38010,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38061,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38087,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38206,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38228,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38285,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38327,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38440,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38454,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38509,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38555,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38660,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38674,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38761,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38868,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38874,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38911,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38969,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39074,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39127,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39152,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39205,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39274,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39332,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39407,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39441,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39486,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39588,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39595,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39621,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39722,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39788,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39791,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39837,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39926,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "fpvr",
+      "seed": 804,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 10025,
+            "first_reward_delay": 25,
+            "reward_count": 66
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 30001,
+            "first_reward_delay": 1,
+            "reward_count": 181
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 5006.5,
+        "post_switch_first_reward_delay_std": 4993.50720936698,
+        "post_switch_recovery_rate": 0.5,
+        "online_task_reward_sum": 247,
+        "reward_events": [
+          {
+            "global_step": 10025,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10248,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10701,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11109,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11218,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11590,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11699,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 11854,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12392,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 12466,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12587,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 13539,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 13849,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 14238,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 14361,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 14601,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 15647,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 15903,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 16033,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 16269,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 16380,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 16624,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 16767,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 16862,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 16967,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 16980,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17050,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17156,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17211,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17274,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17364,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17419,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17542,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17556,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17661,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 17675,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17768,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17883,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17906,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17921,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 17984,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18103,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18134,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18335,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18362,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18424,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18595,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18604,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18606,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18800,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 18806,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 18875,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 18977,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 18990,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19032,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19182,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19209,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19220,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19417,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19422,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19572,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19597,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19642,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19857,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19876,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19890,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30001,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30002,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30003,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30004,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30160,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30186,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30189,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30207,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30364,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30377,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30414,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30415,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30552,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30601,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30603,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30630,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30732,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 30799,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 30806,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 30829,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 30993,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31002,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31027,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31189,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31206,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31239,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31397,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31431,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31442,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31573,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31639,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31674,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 31801,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 31879,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 31882,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32057,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32059,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32090,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32120,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32233,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32263,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32286,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32352,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32451,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32465,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32510,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32528,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32635,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32701,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32710,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32732,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 32835,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 32893,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 32926,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 32972,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33039,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33109,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33122,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33208,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33227,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33321,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33358,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33400,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33459,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33545,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33566,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33632,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33717,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33751,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 33778,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33892,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 33957,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33986,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 33995,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34088,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34158,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34205,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34211,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34276,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34387,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34389,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34410,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34468,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34589,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34627,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34646,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34776,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34793,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 34814,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 34867,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 34996,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35013,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35018,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35099,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35192,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35222,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35293,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35360,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35371,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35422,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35545,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35576,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35583,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35646,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35736,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35781,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35811,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35818,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 35983,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 35985,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35988,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36006,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36226,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36244,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36293,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36299,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36422,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36436,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36475,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36497,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36644,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36646,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36663,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36665,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36832,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36879,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 36882,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 36889,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37016,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37087,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37097,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37146,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37208,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37275,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37341,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37370,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37396,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37451,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37557,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37566,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37600,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37663,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37742,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37777,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37864,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37867,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37958,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37985,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38039,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38096,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38142,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38225,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 38251,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38288,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38342,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38447,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38516,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38615,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38618,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38748,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38794,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 38795,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38964,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38998,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39007,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39168,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39187,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39206,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39372,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39390,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39391,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39585,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39586,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39587,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39632,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39754,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39801,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39811,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39872,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39930,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39997,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "sr",
+      "seed": 804,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 1856,
+            "first_reward_delay": 1856,
+            "reward_count": 1
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 20944,
+            "first_reward_delay": 944,
+            "reward_count": 26
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 7736,
+        "post_switch_first_reward_delay_std": 3921.363028335938,
+        "post_switch_recovery_rate": 0.25,
+        "online_task_reward_sum": 27,
+        "reward_events": [
+          {
+            "global_step": 1856,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 20944,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 21494,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 21517,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 21595,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 21968,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 22385,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 22398,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 22563,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 22788,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 23326,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 23405,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 23603,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 23724,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 24349,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 24366,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 24523,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 24704,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 25337,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 25455,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 25458,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 25828,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 26347,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 26433,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 26574,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 26856,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 27670,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "sp",
+      "seed": 804,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 1139,
+            "first_reward_delay": 1139,
+            "reward_count": 13
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 11297,
+            "first_reward_delay": 1297,
+            "reward_count": 4
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 20022,
+            "first_reward_delay": 22,
+            "reward_count": 64
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 33597,
+            "first_reward_delay": 3597,
+            "reward_count": 26
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 40772,
+            "first_reward_delay": 772,
+            "reward_count": 2
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 1422,
+        "post_switch_first_reward_delay_std": 1334.9859549822986,
+        "post_switch_recovery_rate": 1,
+        "online_task_reward_sum": 109,
+        "reward_events": [
+          {
+            "global_step": 1139,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 1869,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 2238,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 2877,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 3174,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 5017,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 6310,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 6695,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 7077,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 7551,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 7960,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 8964,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 9647,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 11297,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11898,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 13212,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 13606,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20022,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20088,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 20203,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 20209,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 20418,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20544,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 20715,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 20773,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 20968,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 20982,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 21273,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 21655,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 21774,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 21892,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 21901,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 22235,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 22386,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 22397,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 22580,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 22775,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 22842,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 23097,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 23160,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 23251,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 23310,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 23701,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 23752,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 23819,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 23938,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 24292,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 24361,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 24419,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 24638,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 24901,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 24988,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 25059,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 25290,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 25568,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 25599,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 25665,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 25942,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 26111,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 26184,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 26265,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 26502,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 26699,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 26837,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 26904,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 27235,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 27250,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 27453,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 27504,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 27907,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 27950,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 27984,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 28289,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 28696,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 28702,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 28727,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 29021,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 29280,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 29450,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 29583,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 29729,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 33597,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 35552,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 35960,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36225,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36236,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36469,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36520,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36849,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 36938,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 37109,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37307,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37607,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 37936,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 37943,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38215,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38603,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38883,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39179,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39416,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39459,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39618,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39688,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39731,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 39789,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 39910,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39995,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 40772,
+            "interval_id": 4,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 45635,
+            "interval_id": 4,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "etd",
+      "seed": 804,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 1948,
+            "first_reward_delay": 1948,
+            "reward_count": 1
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 10240,
+            "first_reward_delay": 240,
+            "reward_count": 17
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 20002,
+            "first_reward_delay": 2,
+            "reward_count": 43
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 5060.5,
+        "post_switch_first_reward_delay_std": 4940.216670349591,
+        "post_switch_recovery_rate": 0.5,
+        "online_task_reward_sum": 61,
+        "reward_events": [
+          {
+            "global_step": 1948,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10240,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10621,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10651,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 10856,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 11317,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11423,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 11430,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11676,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 12066,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12068,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 12077,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 12595,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 12782,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 12912,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 13166,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 14463,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 14891,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 20002,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20081,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 20543,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 20850,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20961,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 20972,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 21419,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 21706,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 21829,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 21832,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 22291,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 22578,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 22709,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 22712,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 23199,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 23470,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 23596,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 23617,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 24035,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 24354,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 24476,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 24549,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 24895,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 25182,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 25272,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 25365,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 25695,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 25978,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 26060,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 26201,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 26463,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 26790,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 26928,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 26961,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 27255,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 27646,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 27805,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 27872,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 28127,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 28697,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 28706,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 28996,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 29175,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          }
+        ]
+      }
+    }
+  ],
+  "claim_boundary": "Online reward re-discovery after hidden periodic target switches only; not a claim about asymptotic or deployed target-policy optimality."
+}

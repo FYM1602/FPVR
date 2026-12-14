@@ -1,0 +1,1443 @@
+{
+  "task_spec": {
+    "name": "umaze_hidden_periodic_goal_v1",
+    "env_name": "PointMaze_UMaze-v3",
+    "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+    "hidden_goal": true,
+    "fixed_reset_cell": [
+      1,
+      3
+    ],
+    "goal_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "goal_schedule": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "goal_switch_interval_env_steps": 10000,
+    "target_changes_within_episode": true,
+    "sparse_reward": "1 on entering active target; 0 otherwise",
+    "max_episode_steps": 300,
+    "her": false
+  },
+  "args": {
+    "env_name": "Ant-v5",
+    "reward_type": "sparse",
+    "normalize_obs": false,
+    "n_envs": 4,
+    "seed": 0,
+    "total_timesteps": 50000,
+    "buffer_capacity": 1000000,
+    "batch_size": 256,
+    "learning_starts": 1000,
+    "lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "init_alpha": 0.2,
+    "alpha_min": 0.05,
+    "hidden_dim": 256,
+    "utd_ratio": 4,
+    "her_k": 0,
+    "reward_scale": 10,
+    "success_replay_fraction": 0,
+    "exploration_baseline": "none",
+    "intrinsic_beta": 0.1,
+    "intrinsic_dim": 128,
+    "intrinsic_lr": 0.001,
+    "intrinsic_gamma": 0.9,
+    "intrinsic_decay_start": 10000,
+    "intrinsic_decay_end": 30000,
+    "use_fpvr": false,
+    "fpvr_beta": 100,
+    "fpvr_beta_decay_start": -1,
+    "fpvr_beta_decay_end": -1,
+    "fpvr_only": false,
+    "fpvr_dim": 128,
+    "fpvr_lambda_c": 0.95,
+    "fpvr_sf_gamma": 0.9,
+    "fpvr_sr_lr": 0.001,
+    "fpvr_sr_updates": 1,
+    "fpvr_shift_limit": 1,
+    "fpvr_whitening_buffer_capacity": 100000,
+    "xy_only": true,
+    "log_interval": 1000,
+    "save_every": 0,
+    "gif_interval_steps": 0,
+    "gif_length": 500,
+    "gif_fps": 30,
+    "gif_stop_on_done": false,
+    "mujoco_gl": "auto",
+    "methods": [
+      "sac",
+      "fpvr",
+      "sr",
+      "sp",
+      "etd"
+    ],
+    "seeds": [
+      805
+    ],
+    "goal_switch_interval": 10000,
+    "smoke_test": false
+  },
+  "runs": [
+    {
+      "method": "sac",
+      "seed": 805,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 32308,
+            "first_reward_delay": 2308,
+            "reward_count": 5
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 8077,
+        "post_switch_first_reward_delay_std": 3330.7337029549512,
+        "post_switch_recovery_rate": 0.25,
+        "online_task_reward_sum": 5,
+        "reward_events": [
+          {
+            "global_step": 32308,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 34708,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38163,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 38172,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 38519,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "fpvr",
+      "seed": 805,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 748,
+            "first_reward_delay": 748,
+            "reward_count": 7
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 10490,
+            "first_reward_delay": 490,
+            "reward_count": 23
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": 20123,
+            "first_reward_delay": 123,
+            "reward_count": 8
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 39894,
+            "first_reward_delay": 9894,
+            "reward_count": 1
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 5126.75,
+        "post_switch_first_reward_delay_std": 4822.141711677499,
+        "post_switch_recovery_rate": 0.75,
+        "online_task_reward_sum": 39,
+        "reward_events": [
+          {
+            "global_step": 748,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 2732,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 3090,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 3740,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 5801,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 5835,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 6362,
+            "interval_id": 0,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 10490,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11054,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11181,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11781,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 12253,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 12403,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 13333,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 13765,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 14362,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 14746,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 16068,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 16410,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17583,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 17693,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 17918,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 17973,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 18880,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19035,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 19326,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19457,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 19508,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 19614,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19852,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 20123,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 20458,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 20465,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 20727,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 21054,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 21858,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 22441,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 22574,
+            "interval_id": 2,
+            "goal": "3,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 39894,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "sr",
+      "seed": 805,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 32905,
+            "first_reward_delay": 2905,
+            "reward_count": 3
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 8226.25,
+        "post_switch_first_reward_delay_std": 3072.225119925296,
+        "post_switch_recovery_rate": 0.25,
+        "online_task_reward_sum": 3,
+        "reward_events": [
+          {
+            "global_step": 32905,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 37652,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 39219,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          }
+        ]
+      }
+    },
+    {
+      "method": "sp",
+      "seed": 805,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 10000,
+        "post_switch_first_reward_delay_std": 0,
+        "post_switch_recovery_rate": 0,
+        "online_task_reward_sum": 0,
+        "reward_events": []
+      }
+    },
+    {
+      "method": "etd",
+      "seed": 805,
+      "steps": 50000,
+      "task": {
+        "name": "umaze_hidden_periodic_goal_v1",
+        "env_name": "PointMaze_UMaze-v3",
+        "policy_observation": "native PointMaze observation only: [x, y, vx, vy]",
+        "hidden_goal": true,
+        "fixed_reset_cell": [
+          1,
+          3
+        ],
+        "goal_cells": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_switch_interval_env_steps": 10000,
+        "target_changes_within_episode": true,
+        "sparse_reward": "1 on entering active target; 0 otherwise",
+        "max_episode_steps": 300,
+        "her": false
+      },
+      "nonstationary_metrics": {
+        "goal_schedule": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "switch_interval": 10000,
+        "intervals": [
+          {
+            "interval_id": 0,
+            "start_step": 0,
+            "end_step": 10000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 1,
+            "start_step": 10000,
+            "end_step": 20000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 10001,
+            "first_reward_delay": 1,
+            "reward_count": 35
+          },
+          {
+            "interval_id": 2,
+            "start_step": 20000,
+            "end_step": 30000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          },
+          {
+            "interval_id": 3,
+            "start_step": 30000,
+            "end_step": 40000,
+            "goal_cell": [
+              1,
+              1
+            ],
+            "goal": "1,1",
+            "first_reward_step": 36073,
+            "first_reward_delay": 6073,
+            "reward_count": 1
+          },
+          {
+            "interval_id": 4,
+            "start_step": 40000,
+            "end_step": 50000,
+            "goal_cell": [
+              3,
+              1
+            ],
+            "goal": "3,1",
+            "first_reward_step": null,
+            "first_reward_delay": null,
+            "reward_count": 0
+          }
+        ],
+        "post_switch_first_reward_delay_mean": 6518.5,
+        "post_switch_first_reward_delay_std": 4090.1699536816313,
+        "post_switch_recovery_rate": 0.5,
+        "online_task_reward_sum": 36,
+        "reward_events": [
+          {
+            "global_step": 10001,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10004,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10067,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 10146,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 10269,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10387,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 10410,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 10520,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10533,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 10614,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 10775,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 10820,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 10858,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 10913,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11106,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11109,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 11251,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 11346,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 11708,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 11905,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 12490,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 14726,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 15088,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 15209,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 15667,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 15774,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 16001,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 16268,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 16486,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 16749,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 17216,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 17501,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          },
+          {
+            "global_step": 18534,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 1,
+            "reward": 1
+          },
+          {
+            "global_step": 19115,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 2,
+            "reward": 1
+          },
+          {
+            "global_step": 19480,
+            "interval_id": 1,
+            "goal": "1,1",
+            "env_index": 3,
+            "reward": 1
+          },
+          {
+            "global_step": 36073,
+            "interval_id": 3,
+            "goal": "1,1",
+            "env_index": 0,
+            "reward": 1
+          }
+        ]
+      }
+    }
+  ],
+  "claim_boundary": "Online reward re-discovery after hidden periodic target switches only; not a claim about asymptotic or deployed target-policy optimality."
+}

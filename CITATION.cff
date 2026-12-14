@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use FPVR, please cite our AAAI 2027 paper."
+type: software
+title: "FPVR"
+repository-code: "https://github.com/FYM1602/Future-Past-Visitation-Redundancy-for-Rapid-Coverage-Exploration"
+authors: &authors
+  - {family-names: Fei, given-names: Yiming}
+  - {family-names: Qin, given-names: Lang}
+  - {family-names: Qing, given-names: Yunpeng}
+  - {family-names: Zhou, given-names: Shibo}
+  - {family-names: Zhang, given-names: Mengxiao}
+  - {family-names: Li, given-names: Jiazhuo}
+  - {family-names: Yan, given-names: Rui}
+  - {family-names: Tang, given-names: Huajin}
+preferred-citation:
+  type: conference-paper
+  title: "Future–Past Visitation Redundancy for Rapid Coverage Exploration in Reinforcement Learning"
+  authors: *authors
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

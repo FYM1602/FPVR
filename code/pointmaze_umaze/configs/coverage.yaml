@@ -1,0 +1,26 @@
+# Coverage replacement for the manuscript PointMaze experiment.
+# The plotting protocol is unchanged: 4 fine bins/cell, cumulative and
+# 20k-step windowed unique-bin coverage, mean +/- one standard deviation.
+env_name: PointMaze_UMaze-v3
+reward_type: dense
+num_seeds: 5
+base_seed: 123
+episode_length: 100000
+init_position: [1, 1]
+bin_per_cell: 4
+periodic_reset_interval_steps: 20000
+methods: [sac, fpvr, sr, sp, etd]
+comparison_name: point_maze_umaze_coverage
+xy_only: true
+hidden_dim: 256
+feature_dim: 256
+buffer_capacity: 100000
+batch_size: 256
+learning_starts: 100
+actor_lr: 0.0003
+successor_feature_lr: 0.001
+successor_discount: 0.5
+persistence_decay: 0.9
+target_update_rate: 0.005
+whitening_update_every: 200
+whitening_buffer_capacity: 10000

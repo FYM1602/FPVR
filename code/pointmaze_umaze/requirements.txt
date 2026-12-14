@@ -1,0 +1,6 @@
+gymnasium[mujoco]
+gymnasium-robotics  # only needed for Fetch / Hand / Maze envs
+numpy
+torch
+imageio  # optional, for GIF recording
+matplotlib

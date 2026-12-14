@@ -1,0 +1,68 @@
+{
+  "train_seeds": [
+    18201,
+    18202,
+    18203,
+    18204,
+    18205,
+    18206,
+    18207,
+    18208,
+    18209,
+    18210
+  ],
+  "steps": 200000,
+  "switch_interval": 40000,
+  "horizon": 200,
+  "eval_interval": 500,
+  "eval_episodes": 10,
+  "epsilon": 0.1,
+  "eval_epsilon": 0.1,
+  "q_lr": 0.1,
+  "q_gamma": 0.9,
+  "sr_lr": 0.1,
+  "sr_gamma": 0.9,
+  "pr_decay": 0.999,
+  "methods": [
+    {
+      "id": "fpvr_l100_w100000",
+      "method": "FPVR+SARSA",
+      "trace_lambda": 1.0,
+      "weight": 0.1,
+      "group": "FPVR",
+      "sr_floor": false
+    },
+    {
+      "id": "rFP_l100_w0001000",
+      "group": "rFP",
+      "method": "rFP+SARSA",
+      "trace_lambda": 1.0,
+      "weight": 0.001,
+      "sr_floor": false
+    },
+    {
+      "id": "SP_l100_w0000010",
+      "group": "SP",
+      "method": "SP+SARSA",
+      "trace_lambda": 1.0,
+      "weight": 1e-05,
+      "sr_floor": false
+    },
+    {
+      "id": "SR-floor1_l050_w0100000",
+      "group": "SR-floor1",
+      "method": "SR+SARSA",
+      "trace_lambda": 0.5,
+      "weight": 0.1,
+      "sr_floor": true
+    },
+    {
+      "id": "sarsa_l050_w000000",
+      "method": "SARSA",
+      "trace_lambda": 0.5,
+      "weight": 0.0,
+      "group": "SARSA",
+      "sr_floor": false
+    }
+  ]
+}
